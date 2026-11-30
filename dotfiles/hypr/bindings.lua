@@ -26,6 +26,9 @@
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
 
+o.rebind("SUPER + SHIFT + E", "Omamail", "gtk-launch dev.huacnlee.omamail")
+o.rebind("SUPER + SHIFT + ALT + E", "New email", "xdg-open mailto:")
+
 -- nixarchy's own plugins (#766). The helper says so if one is turned off.
 o.bind("SUPER + ALT + N", "Packages", "nixarchy-plugin nixarchy.pkg")
 o.bind("SUPER + ALT + O", "Podman", "nixarchy-plugin nixarchy.podman")

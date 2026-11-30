@@ -13,6 +13,7 @@
   };
 
   xdg.mime.defaultApplications = {
+    "x-scheme-handler/mailto" = "omamail.desktop";
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "ai.storyteller.wordcraft.desktop";
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" = "ai.storyteller.gridcraft.desktop";
   };
@@ -39,6 +40,13 @@
     xdg.configFile.hypr = {
       source = ./dotfiles/hypr;
       recursive = true;
+    };
+
+    xdg.desktopEntries.omamail = {
+      name = "Omamail";
+      exec = ''"${config.home.homeDirectory}/.local/bin/omamail-app" %u'';
+      mimeType = [ "x-scheme-handler/mailto" ];
+      noDisplay = true;
     };
 
     # zed settings;
