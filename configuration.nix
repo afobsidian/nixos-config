@@ -21,6 +21,10 @@
   networking.hostName = "nixos";
 
   networking.networkmanager.enable = true;
+  services.tailscale = {
+    enable = true;
+    extraSetFlags = [ "--operator=adamf" ];
+  };
   networking.firewall.interfaces.enp4s0.allowedTCPPorts = [ 22 ];
   services.openssh = {
     enable = true;
@@ -58,6 +62,9 @@
   };
 
   services.printing.enable = true;
+
+  # The native Omamail release uses GTK 4 through nix-ld.
+  programs.nix-ld.libraries = with pkgs; [ cairo graphene gtk4 harfbuzz pango ];
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
